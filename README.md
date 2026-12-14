@@ -1,218 +1,238 @@
-# 🚌 Suhana Safar – Smart Bus Transport Management System
+# Suhana Safar – Bus Transport Management System
 
-Suhana Safar is a **full-stack MERN web application** designed to improve public transportation experience by providing **real-time bus tracking, booking management, schedules, emergency assistance, and user support through an interactive chatbot**.
+Suhana Safar is a full-stack bus transport management web application that simplifies bus discovery, seat booking, schedule viewing, and passenger assistance. It combines an interactive map interface, simulated real-time bus tracking, booking management, and emergency contact features.
 
-The platform helps passengers easily track buses, book seats, manage schedules, and access emergency contacts — all from a single dashboard.
+## Live Demo
 
----
-## 🌐 Live Demo
+- **Frontend:** [Suhana Safar](https://suhana-safar.vercel.app/)
+- **Backend:** [Backend API](https://suhana-safar-backend.onrender.com)
 
-Frontend (Vercel)  
-https://suhana-safar.vercel.app/
+## Features
 
-Backend API (Render)  
-https://suhana-safar-backend.onrender.com
+### 1. User Authentication
 
----
+- User registration and login.
+- JWT-based authentication.
+- Password hashing using bcryptjs.
+- New user registrations default to the passenger role.
+- Frontend protected routes check for the presence of an authentication token.
+- Backend middleware verifies JWTs and identifies authenticated users.
 
-# 🚀 Features
 
-### 📍 Real-Time Bus Tracking
+### 2. Bus Management and Location Tracking
 
-* Live bus location tracking on an interactive map
-* Simulated real-time bus movement
-* Route visualization with driver and fare details
+- View available buses with details such as bus number, route, driver, capacity, and fare.
+- Search buses by bus number, route, or driver name.
+- Visualize bus locations on an interactive map using Leaflet and OpenStreetMap.
+- Store and update bus coordinates in MongoDB.
+- Broadcast location updates to connected clients using Socket.IO.
+- Select a bus and simulate its movement along predefined coordinates.
+- View selected bus information alongside the map.
 
-### 🎫 Bus Booking System
+*Note: Bus movement is simulated using predefined coordinates. Physical GPS device integration is not implemented.*
 
-* Book seats for available buses
-* View confirmed bookings
-* Cancel bookings when needed
+### 3. Seat Booking Management
 
-### 📅 Bus Schedule Management
+- Book seats on available buses.
+- View personal booking history.
+- Prevent booking a seat that already has an active booking.
+- View booking status, including confirmed and cancelled bookings.
+- Retrieve the number of booked seats for a selected bus.
+- Display bus capacity, booked seats, and calculated available seats.
 
-* View available bus routes and schedules
-* Organized route and time details
 
-### 🚨 Emergency Assistance
+### 4. Bus Schedule Management
 
-* Quick access to important emergency numbers
-* Dedicated emergency support section
+- View available bus schedules.
+- Display bus number, route, travel date, departure time, and arrival time.
+- Retrieve schedules along with their associated bus information.
 
-### 📞 Personal Contact Management
 
-* Save and manage important contacts
-* Easy access during emergencies
+### 5. Emergency Contact Management
 
-### ⭐ Feedback System
+- Display predefined emergency service numbers.
+- Add, view, and delete personal emergency contacts.
+- Store personal emergency contacts in MongoDB.
+- Access phone numbers for quick communication.
 
-* Submit feedback about transport services
-* Helps improve the platform
+### 6. Personal Contact Management
 
-### 🤖 Smart Chat Assistant
+- Add and view personal contacts.
+- Delete saved contacts.
+- Support backend operations for creating, retrieving, updating, and deleting contacts.
 
-An in-app assistant that helps users with:
+### 7. Dashboard and Statistics
 
-* Booking guidance
-* App navigation
-* Route and schedule information
-* Emergency contact support
+- Display the total number of buses.
+- Show buses with saved location information.
+- Display confirmed bookings, cancelled bookings, and total booking requests.
+- View personal booking statistics, including confirmed, cancelled, and total requests.
 
-### 📊 User Dashboard
+### 8. Feedback Submission
 
-Provides an overview of:
+- Submit feedback through the application.
+- Store feedback in MongoDB.
 
-* Total buses
-* Active buses
-* Confirmed bookings
-* User activity
 
-### 🔐 Authentication System
+### 9. Rule-Based Chat Assistant
 
-* Secure user signup and login
-* JWT-based authentication
+- Respond to predefined questions related to buses, bookings, schedules, emergency support, and application usage.
+- Provide quick-question suggestions.
+- Display predefined conversational responses based on keyword matching.
 
-### 🌗 Light / Dark Mode
+*Note: The chatbot uses predefined responses and keyword matching. It does not currently integrate an external AI/LLM service.*
 
-* User-friendly theme toggle for better accessibility
+### 10. Light and Dark Theme
 
----
+- Toggle between light and dark themes.
+- Persist the selected theme using browser local storage.
 
-# 🛠 Tech Stack
+## Technology Stack
 
-### Frontend
+| Category | Technologies |
+|---|---|
+| Frontend | React 19, Vite 7, JavaScript |
+| Styling | Tailwind CSS 4 |
+| Routing | React Router 7 |
+| HTTP Client | Axios |
+| Maps | Leaflet, React Leaflet, OpenStreetMap |
+| Backend | Node.js, Express 5 |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcryptjs |
+| Real-Time Communication | Socket.IO, Socket.IO Client |
+| Notifications | React Hot Toast |
+| Development Tools | Nodemon, ESLint |
 
-* React
-* Tailwind CSS
-* React Router
-* Axios
+## Project Structure
 
-### Backend
-
-* Node.js
-* Express.js
-* JWT Authentication
-* REST APIs
-
-### Database
-
-* MongoDB Atlas
-
-### Real-time Communication
-
-* Socket.IO
-
-### Other Tools
-
-* Vite
-* Git & GitHub
-* Render & Vercel
-
----
-
-# 📂 Project Structure
-
-```
-SUHANA-SAFAR
+```text
+Suhana_Safar/
 │
-├── client (React Frontend)
-│   ├── components
-│   ├── pages
-│   ├── services
-│   └── layout
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── bus/
+│   │   │   ├── chat/
+│   │   │   ├── context/
+│   │   │   ├── layout/
+│   │   │   └── ProtectedRoute.jsx
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   ├── package.json
+│   └── vite.config.js
 │
-├── server (Node + Express Backend)
-│   ├── config
-│   ├── controllers
-│   ├── models
-│   ├── routes
-│   ├── middleware
-│   └── socket
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── index.js
+│   ├── socket.js
+│   ├── seedBuses.js
+│   ├── seedSchedules.js
+│   └── package.json
 │
 └── README.md
 ```
 
----
+## Backend API Modules
 
-# ⚙️ Installation & Setup
+The Express backend exposes the following API route groups under `/api`:
 
-## 1️⃣ Clone the repository
+| API Route | Responsibility |
+|---|---|
+| `/api/users` | User registration, login, and admin-authorized user creation |
+| `/api/buses` | Bus information and location management |
+| `/api/bookings` | Seat booking, cancellation, booking retrieval, and booked-seat counts |
+| `/api/emergency` | Emergency contact management |
+| `/api/schedules` | Schedule retrieval and admin-protected schedule creation |
+| `/api/contacts` | Personal contact management |
+| `/api/feedback` | Feedback submission and admin-protected retrieval/deletion |
+| `/api/dashboard` | Dashboard statistics |
+| `/api/ai` | Rule-based chatbot responses |
 
+## Getting Started
+
+### Prerequisites
+
+- Node.js and npm
+- MongoDB database (local instance or MongoDB Atlas)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Nandini-1811/Suhana_Safar.git
+cd Suhana_Safar
 ```
-git clone https://github.com/your-username/suhana-safar.git
-cd suhana-safar
-```
 
----
+### 2. Backend Setup
 
-## 2️⃣ Backend Setup
+Navigate to the server directory and install dependencies:
 
-```
+```bash
 cd server
 npm install
 ```
 
-Create a `.env` file:
+Create a `.env` file inside the `server` directory:
 
-```
+```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
+JWT_SECRET=your_jwt_secret
 ```
 
-Run backend:
+Start the backend development server:
 
-```
+```bash
 npm run dev
 ```
 
----
+The backend uses port `5000` by default, or the port specified by the `PORT` environment variable.
 
-## 3️⃣ Frontend Setup
+### 3. Frontend Setup
 
-```
+Open another terminal and navigate to the client directory:
+
+```bash
 cd client
 npm install
 npm run dev
 ```
 
-Frontend will run on:
+The frontend development server runs at:
 
-```
+```text
 http://localhost:5173
 ```
 
----
+**Important:** The current frontend API service points directly to the deployed Render backend URL. Starting the backend locally does not automatically redirect frontend API requests to localhost.
 
-# 🌍 Future Improvements
+## Available Scripts
 
-* Payment gateway integration for bookings
-* Real GPS tracking for buses
-* Push notifications for bus arrivals
-* Admin dashboard for transport authorities
-* AI-powered travel assistant
+### Frontend (`client`)
 
----
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build the frontend for production |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
 
-# 🎯 Key Learning Outcomes
+### Backend (`server`)
 
-Through this project I practiced:
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the backend using Nodemon |
+| `npm start` | Start the backend using Node.js |
 
-* Building a **full MERN stack application**
-* Designing **REST APIs**
-* Implementing **authentication using JWT**
-* Managing **real-time communication with Socket.IO**
-* Creating a **modern responsive UI using Tailwind**
-* Structuring a **scalable full-stack project**
+## Deployment
 
----
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** MongoDB
 
-# 👩‍💻 Author
-
-**Nandini Goel**
-
-B.Tech Computer Science Student
-Aspiring Software Developer | MERN Stack Enthusiast
-
-GitHub:
-https://github.com/Nandini-1811
